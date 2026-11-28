@@ -1,0 +1,123 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+struct Process {
+    string name;
+    int at;
+    int bt;
+    int st;
+    int ct;
+    int tat;
+    int wt;
+    int rt;
+};
+
+int getWholeNumber(string prompt, int minVal) {
+    string s;
+    while (true) {
+        cout << prompt;
+        cin >> s;
+        bool ok = !s.empty();
+        for (int i = 0; i < (int)s.size(); i++) {
+            if (s[i] < '0' || s[i] > '9') {
+                ok = false;
+                break;
+            }
+        }
+        if (ok) {
+            int val = stoi(s);
+            if (val >= minVal) {
+                return val;
+            }
+        }
+        cout << "Invalid! Enter a whole number >= " << minVal << "\n";
+    }
+}
+
+int main() {
+    int n = getWholeNumber("Number of processes: ", 1);
+    vector<Process> p(n);
+
+    for (int i = 0; i < n; i++) {
+        cout << "Process name: ";
+        cin >> p[i].name;
+        p[i].at = getWholeNumber("AT: ", 0);
+        p[i].bt = getWholeNumber("BT: ", 1);
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (p[j].at > p[j + 1].at) {
+                Process temp = p[j];
+                p[j] = p[j + 1];
+                p[j + 1] = temp;
+            }
+        }
+    }
+
+    int currentTime = 0;
+    double totalTAT = 0, totalWT = 0, totalRT = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (currentTime < p[i].at) {
+            currentTime = p[i].at;
+        }
+        p[i].st = currentTime;
+        p[i].ct = p[i].st + p[i].bt;
+        p[i].tat = p[i].ct - p[i].at;
+        p[i].wt = p[i].tat - p[i].bt;
+        p[i].rt = p[i].st - p[i].at;
+
+        currentTime = p[i].ct;
+
+        totalTAT += p[i].tat;
+        totalWT += p[i].wt;
+        totalRT += p[i].rt;
+    }
+
+    cout << "\nProcess\tAT\tBT\tST\tCT\tTAT\tWT\tRT\n";
+    for (int i = 0; i < n; i++) {
+        cout << p[i].name << "\t"
+            << p[i].at << "\t"
+            << p[i].bt << "\t"
+            << p[i].st << "\t"
+            << p[i].ct << "\t"
+            << p[i].tat << "\t"
+            << p[i].wt << "\t"
+            << p[i].rt << "\n";
+    }
+
+    cout << fixed << setprecision(2);
+    cout << "\nAverage WT = " << totalWT / n << "\n";
+    cout << "Average TAT = " << totalTAT / n << "\n";
+    cout << "Average RT = " << totalRT / n << "\n";
+
+    cout << "\nGantt Chart:\n";
+    string bar = "|";
+    string times = "0";
+    currentTime = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (currentTime < p[i].st) {
+            bar += " Idle |";
+            string t = to_string(p[i].st);
+            int sp = (int)bar.size() - (int)times.size() - (int)t.size();
+            if (sp < 1) sp = 1;
+            times += string(sp, ' ') + t;
+        }
+        bar += " " + p[i].name + " |";
+        string t = to_string(p[i].ct);
+        int sp = (int)bar.size() - (int)times.size() - (int)t.size();
+        if (sp < 1) sp = 1;
+        times += string(sp, ' ') + t;
+        currentTime = p[i].ct;
+    }
+
+    cout << bar << "\n" << times << "\n";
+
+    return 0;
+}
