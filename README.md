@@ -76,7 +76,8 @@ g++ fcfs.cpp -o fcfs
 
 ## Author
 
-* **Name:** Your Name
+* **Name:** Moamen Abdelfattah Hassun Mohamed
+* **studentID:2520722
 * **University:** Borg Al Arab Technological University (BATU)
 * **Department:** Information Technology
 * **GitHub:** [@moamentorky8](https://github.com/moamentorky8)
