@@ -58,10 +58,10 @@ Make sure you have a C++ compiler (such as `g++`) installed, then run:
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/<your-repo-name>.git
+git clone https://github.com/<moamentorky8>/<Operating Systems — Assignments & Projects>.git
 
 # Navigate to the assignment directory
-cd <your-repo-name>/01-FCFS-CPU-Scheduling
+cd <Operating Systems — Assignments & Projects>/01-FCFS-CPU-Scheduling
 
 # Compile the source code
 g++ fcfs.cpp -o fcfs
